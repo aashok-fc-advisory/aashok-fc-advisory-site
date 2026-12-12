@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aashok-fc-advisory.vercel.app/sitemap.xml
