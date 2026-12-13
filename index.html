@@ -154,6 +154,8 @@ section{padding:104px 0}
 .post .tag{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
 .post h3{font-size:21px;color:var(--ink);line-height:1.25}
 .post .more{margin-top:auto;font-weight:600;font-size:15px;color:var(--ink)}
+.post .thumb{display:block;margin:-28px -28px 4px;aspect-ratio:16/9;overflow:hidden;border-radius:20px 20px 0 0;background:var(--line)}
+.post .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .skel{background:linear-gradient(90deg,#EFE9DA,#F7F3E9,#EFE9DA);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:20px;min-height:220px}
 @keyframes sh{to{background-position:-200% 0}}
 .pubs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;color:var(--muted);font-size:15px;align-items:center}
@@ -449,8 +451,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding
   fetch('https://aashok-fc-advisory.github.io/feed.xml').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){
     var d=new DOMParser().parseFromString(x,'application/xml'),items=[].slice.call(d.getElementsByTagName('entry'),0,3);
     if(!items.length) throw 0;
-    box.innerHTML=items.map(function(it){var t=(it.getElementsByTagName('title')[0]||{}).textContent||'Article';var l=it.getElementsByTagName('link')[0];var href=l?l.getAttribute('href'):'https://aashok-fc-advisory.github.io';var dt=(it.getElementsByTagName('published')[0]||it.getElementsByTagName('updated')[0]||{}).textContent||'';var ds=dt?new Date(dt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-      return '<a class="post" href="'+esc(href)+'" target="_blank" rel="noopener"><span class="tag">'+esc(ds||'Practitioner series')+'</span><h3>'+esc(t)+'</h3><span class="more">Read article →</span></a>'}).join('');
+    box.innerHTML=items.map(function(it){var t=(it.getElementsByTagName('title')[0]||{}).textContent||'Article';var l=it.getElementsByTagName('link')[0];var href=l?l.getAttribute('href'):'https://aashok-fc-advisory.github.io';var dt=(it.getElementsByTagName('published')[0]||it.getElementsByTagName('updated')[0]||{}).textContent||'';var ds=dt?new Date(dt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';var th=it.getElementsByTagNameNS('http://search.yahoo.com/mrss/','thumbnail')[0];var img=th?th.getAttribute('url')||'':'';if(!/^https:\/\//.test(img))img='';
+      return '<a class="post" href="'+esc(href)+'" target="_blank" rel="noopener">'+(img?'<span class="thumb"><img src="'+esc(img).replace(/"/g,'&quot;')+'" alt="'+esc(t).replace(/"/g,'&quot;')+'" loading="lazy" width="1600" height="900"></span>':'')+'<span class="tag">'+esc(ds||'Practitioner series')+'</span><h3>'+esc(t)+'</h3><span class="more">Read article →</span></a>'}).join('');
   }).catch(fallback);
 
   // Calendly inline widget, loaded when the contact section approaches
