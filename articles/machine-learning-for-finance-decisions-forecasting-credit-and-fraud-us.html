@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning for Finance Decisions: Forecasting, Credit and Fraud Use Cases — and a Five-Question Test Before Funding One | Aashok F&amp;C Advisory</title><meta name="description" content="Machine learning isn&#x27;t magic. It is prediction from data, and a prediction is worth paying for only when it changes a decision the business actually makes."><meta name="theme-color" content="#121C30"><link rel="icon" href="/favicon.png">
+<link rel="canonical" href="https://aashok-fc-advisory.vercel.app/articles/machine-learning-for-finance-decisions-forecasting-credit-and-fraud-us"><meta property="og:title" content="Machine Learning for Finance Decisions: Forecasting, Credit and Fraud Use Cases — and a Five-Question Test Before Funding One | Aashok F&amp;C Advisory"><meta property="og:description" content="Machine learning isn&#x27;t magic. It is prediction from data, and a prediction is worth paying for only when it changes a decision the business actually makes."><meta property="og:image" content="https://aashok-fc-advisory.vercel.app/assets/covers/article-080.jpg"><meta property="og:url" content="https://aashok-fc-advisory.vercel.app/articles/machine-learning-for-finance-decisions-forecasting-credit-and-fraud-us"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Machine Learning for Finance Decisions: Forecasting, Credit and Fraud Use Cases — and a Five-Question Test Before Funding One", "description": "Machine learning isn't magic. It is prediction from data, and a prediction is worth paying for only when it changes a decision the business actually makes.", "image": "https://aashok-fc-advisory.vercel.app/assets/covers/article-080.jpg", "author": {"@type": "Person", "name": "Aashok Kumar Sharma"}, "publisher": {"@type": "Organization", "name": "Aashok F&C Advisory", "logo": {"@type": "ImageObject", "url": "https://aashok-fc-advisory.vercel.app/assets/logo.png"}}, "datePublished": "2026-12-20", "mainEntityOfPage": "https://aashok-fc-advisory.vercel.app/articles/machine-learning-for-finance-decisions-forecasting-credit-and-fraud-us"}</script><style>:root{--ink:#121C30;--ink2:#1B2944;--ink3:#26375A;--gold:#F2C94C;--paper:#F7F4EC;--card:#fff;--line:#E3DDCC;--text:#1A2233;--muted:#4D5668;--ok:#0E6B57}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:var(--ink)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.top{background:var(--ink);color:#fff}.top .in{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none}.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px}.top nav{display:flex;gap:22px;font-size:15px}.top nav a{opacity:.85}.top nav a:hover{opacity:1}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
+.wrap{max-width:1200px;margin:0 auto;padding:56px 24px 80px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,28,48,.1)}
+.card img{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--line)}.card .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}.card h3{font-size:19px;margin:0}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{margin-top:24px;width:100%;max-width:480px;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+article{max-width:760px;margin:0 auto;padding:48px 24px 72px}article>header h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 14px}
+.dek{font-size:20px;color:var(--muted);font-style:italic;margin:0 0 24px}.meta{font-size:14px;color:var(--muted);margin-bottom:28px}
+.hero{border-radius:18px;margin:0 0 36px;border:1px solid var(--line)}
+.body h2{font-size:28px;margin:44px 0 12px}.body h3{font-size:22px;margin:32px 0 10px}.body p,.body li{color:var(--text)}.body ul,.body ol{padding-left:1.3em}
+.body blockquote{margin:24px 0;padding:6px 22px;border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0}
+.body table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px;display:block;overflow-x:auto}.body th,.body td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.body th{background:#EFE9DA}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}.tags span{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}.pn a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}.pn small{color:var(--muted);display:block;font-size:13px}.pn b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16px;line-height:1.3}.pn .nx{text-align:right}
+.cta{margin-top:48px;background:var(--ink);color:#fff;border-radius:20px;padding:28px}.cta h3{color:#fff;margin:0 0 8px}.cta p{color:#C9D1DF;margin:0 0 18px}.cta a{display:inline-block;background:var(--gold);color:var(--ink);font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none}
+footer{background:var(--ink);color:#C9D1DF;font-size:14px}footer .in{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#fff}</style></head><body><div class="top"><div class="in"><a class="brand" href="/">Aashok F&amp;C Advisory</a><nav><a href="/#services">Services</a><a href="/articles">Articles</a><a href="/#about">About</a><a href="https://calendly.com/aashok_fc_advisory" target="_blank" rel="noopener">Book a call</a></nav></div></div><main><article><header><p class="eyebrow">Article 80 of 100 · AI &amp; Technology</p><h1>Machine Learning for Finance Decisions: Forecasting, Credit and Fraud Use Cases — and a Five-Question Test Before Funding One</h1>
+<p class="dek">Machine learning isn&#x27;t magic. It is prediction from data, and a prediction is worth paying for only when it changes a decision the business actually makes.</p><div class="meta">By Aashok Kumar Sharma · Aashok F&amp;C Advisory</div></header>
+<img class="hero" src="/assets/covers/article-080.jpg" alt="Machine Learning for Finance Decisions: Forecasting, Credit and Fraud Use Cases — and a Five-Question Test Before Funding One" width="1600" height="900">
+<div class="body">
+<p>A client's management presents an &quot;AI roadmap&quot; with a data lake, a team of data scientists and twelve models in the pipeline. The CFO asks the practitioner reviewing the budget a fair question: &quot;How will we know any of this pays back?&quot;</p>
+<p>The answer starts not with algorithms but with decisions. <strong>Which decisions does the business make hundreds of times a month, what is a better outcome worth in rupees, and who will act on the prediction?</strong> Without those answers, the roadmap is a cost centre.</p>
+<h2>Two companies, two opposite mistakes</h2>
+<p>In 2006 Netflix offered <strong>US$1 million</strong> to anyone who could improve its recommendation predictions by 10%. Thousands of teams competed, and in 2009 a combined team called BellKor's Pragmatic Chaos won.</p>
+<p>Netflix later explained that it didn't put the full winning solution into production: the extra accuracy didn't justify the engineering effort, and the business was shifting from DVDs to streaming, which changed what needed predicting.</p>
+<p>Twelve years later Zillow made the opposite error. Its &quot;Zillow Offers&quot; business used algorithms to value homes and buy them directly. In November 2021 Zillow said it would shut the business, with losses of more than half a billion dollars and about a quarter of staff to go; its chief executive said the company couldn't forecast future prices accurately enough.</p>
+<p><strong>One firm passed on a better prediction because it wouldn't change the business enough. The other staked the business on predictions that weren't good enough.</strong></p>
+<h2>What machine learning actually is</h2>
+<p>Without the jargon: <strong>machine learning is software that learns patterns from past data to make predictions about new cases.</strong></p>
+<ul><li>Which customers are likely to stop buying?</li><li>How much of each product will sell next month?</li><li>Is this transaction probably fraud?</li><li>Will this borrower repay?</li><li>When is this machine likely to fail?</li></ul>
+<p>Instead of a person writing every rule, the system finds patterns across thousands or millions of examples.</p>
+<h2>Lesson from history: Halley's life table</h2>
+<p>In 1693 the astronomer <strong>Edmond Halley</strong>, of comet fame, studied birth and death records from Breslau and built one of the first reliable <strong>life tables</strong>, estimating the probability that a person of a given age would live another year.</p>
+<p>He showed it could price annuities, which governments were then selling at rates that ignored age.</p>
+<p><strong>Halley turned data into prediction and prediction into better financial decisions.</strong> Machine learning does the same at vastly greater scale.</p>
+<h2>Where prediction pays</h2>
+<p>Machine learning adds most value when:</p>
+<p>1. <strong>The decision recurs</strong> — thousands of times a day or month.</p>
+<p>2. <strong>Good data exists</strong> — historical examples of the outcome.</p>
+<p>3. <strong>Better prediction changes the action</strong> — what is stocked, approved, priced or prioritised.</p>
+<p>4. <strong>Improvement is measurable</strong> — fewer stockouts, lower fraud, higher retention.</p>
+<p>5. <strong>Errors are tolerable or controllable</strong> — mistakes can be caught or reversed.</p>
+<p>Typical high-value uses:</p>
+<ul><li><strong>Demand forecasting</strong> for inventory and production.</li><li><strong>Fraud detection</strong> in payments and claims.</li><li><strong>Credit risk</strong> in lending decisions.</li><li><strong>Churn prediction</strong> to target retention offers.</li><li><strong>Predictive maintenance</strong> before machines fail.</li><li><strong>Dynamic pricing</strong> to match demand.</li><li><strong>Lead scoring</strong> to focus sales effort.</li></ul>
+<p><strong>A prediction that doesn't change a decision is merely an interesting number.</strong></p>
+<h3>In a nutshell</h3>
+<p><strong>Essence:</strong> machine learning creates value when frequent, measurable decisions get better because of better predictions — not because a model is sophisticated.</p>
+<h2>Where it fails</h2>
+<ul><li><strong>Rare or unprecedented events</strong> — models learn from the past and struggle when the world shifts, as Zillow discovered.</li><li><strong>Poor data</strong> — incomplete, biased or inconsistent records yield poor predictions.</li><li><strong>Undefined decisions</strong> — nobody knows what will be done differently.</li><li><strong>No feedback loop</strong> — predictions are never checked against outcomes.</li><li><strong>Over-confidence</strong> — treating probabilities as certainties.</li></ul>
+<h2>The uncomfortable reality</h2>
+<p>Many companies launch ML projects because competitors have, or because they &quot;have lots of data.&quot; They hire data scientists, build models and present impressive accuracy figures.</p>
+<p>Then nothing changes on the ground. Sales ignores the lead scores, the warehouse ignores the forecast and the model gathers dust.</p>
+<p><strong>The problem is rarely the algorithm. It's starting with technology instead of the decision.</strong></p>
+<h2>The Five-Question Prediction Test</h2>
+<p>1. <strong>Decision</strong> — Which specific decision will the prediction improve, and who makes it?</p>
+<p>2. <strong>Data</strong> — Is there enough reliable historical data on the outcome?</p>
+<p>3. <strong>Payoff</strong> — What is a 10% better prediction worth in rupees a year?</p>
+<p>4. <strong>Error cost</strong> — What happens when it's wrong, and how will that be caught?</p>
+<p>5. <strong>Action</strong> — How will the prediction reach whoever acts, and will they use it?</p>
+<p><strong>Without answers to all five, it's a data-science experiment, not a business project.</strong></p>
+<h2>For practitioners: evaluating and controlling ML in client businesses</h2>
+<ul><li><strong>Build the business case in rupees.</strong> Value the improvement — fewer stockouts, lower credit losses, reduced fraud — against build, run and maintenance costs.</li><li><strong>Check data lineage.</strong> Confirm training data comes from reliable, reconciled sources rather than spreadsheets nobody controls.</li><li><strong>Require a baseline and a holdout comparison</strong> so performance is judged against current practice, not in isolation.</li><li><strong>Monitor drift and outcomes monthly</strong> and document model changes, particularly where predictions feed provisioning, credit or pricing.</li><li><strong>Consider accounting and disclosure effects.</strong> Models used in expected-credit-loss estimates or inventory provisions are part of management's estimates and need documentation auditors can test.</li></ul>
+<h2>Illustration</h2>
+<p>Take an illustrative ₹600 crore grocery and household-goods distributor with 8,000 product lines, frequent stockouts of fast movers and piles of slow movers.</p>
+<p><strong>The five questions:</strong></p>
+<ul><li><strong>Decision</strong> — weekly reorder quantities for each product and warehouse.</li><li><strong>Data</strong> — three years of daily sales, promotions, seasons and supplier lead times.</li><li><strong>Payoff</strong> — each 1% cut in stockouts adds about ₹2 crore in sales, and each day of excess stock costs about ₹40 lakh a year in working capital.</li><li><strong>Error cost</strong> — wrong forecasts mean stockouts or excess, controlled by buyer review of large orders.</li><li><strong>Action</strong> — forecasts feed directly into purchase orders, with buyers approving exceptions.</li></ul>
+<p><strong>After a year:</strong> stockouts down 30%, inventory down eight days, and buyers spending time negotiating with suppliers instead of calculating orders. <strong>The model worked because the decision, data and action were defined first.</strong></p>
+<h2>Getting started</h2>
+<p>1. <strong>Pick one high-frequency decision</strong> with clear value.</p>
+<p>2. <strong>Check data quality</strong> before modelling.</p>
+<p>3. <strong>Start simple</strong> — basic statistics sometimes beat complex models.</p>
+<p>4. <strong>Pilot against current practice</strong> and measure.</p>
+<p>5. <strong>Embed predictions in workflows</strong>, not just dashboards.</p>
+<p>6. <strong>Monitor performance</strong>, since models drift.</p>
+<p>7. <strong>Keep people in charge</strong> of high-stakes and unusual decisions.</p>
+<h2>Indicators of success</h2>
+<ul><li>Decision outcomes improve against a baseline.</li><li>Model accuracy is tracked monthly and doesn't drift unnoticed.</li><li>Decision-makers actually use the predictions.</li><li>Value delivered in rupees exceeds the cost of building and running the model.</li></ul>
+<h2>Outlook: the coming decade</h2>
+<p>Machine learning will be embedded in nearly every business application, often unlabelled. The edge will come less from building models and more from <strong>clean data, clear decisions and the discipline to act on predictions</strong> — and to recognise when not to trust them.</p>
+<h2>Immediate actions by role</h2>
+<ul><li><strong>CEO:</strong> name the one recurring decision most worth improving.</li><li><strong>CFO:</strong> estimate the rupee value of a 10% better prediction for it.</li><li><strong>Data or IT team:</strong> assess the quality of the data behind it.</li><li><strong>Decision owner:</strong> agree how predictions will reach the people who act.</li></ul>
+<h2>The objection we hear most — and our response</h2>
+<p><strong>The objection:</strong> &quot;We're not a tech company. We lack data scientists and data. Machine learning is for big firms.&quot;</p>
+<p><strong>The answer:</strong> Many ML capabilities now come built into accounting, CRM, inventory and payment software — the client may already be paying for them. Mid-sized businesses often hold years of sales, inventory and customer data. The key isn't a large team; it's <strong>choosing one valuable decision</strong> and using available tools or partners. <strong>Start with the decision, not the data science.</strong></p>
+<h2>Practitioners' FAQ</h2>
+<p><strong>&quot;How does machine learning differ from AI?&quot;</strong></p>
+<p>It's a major branch of AI focused on learning patterns from data; generative AI such as chatbots is built with machine-learning techniques.</p>
+<p><strong>&quot;How much data is needed?&quot;</strong></p>
+<p>It depends. Some useful models need a few thousand examples, others millions; quality and relevance matter more than volume.</p>
+<p><strong>&quot;How can we tell a model works?&quot;</strong></p>
+<p>Test it on unseen data, compare it with current methods and track real-world results after launch.</p>
+<p><strong>&quot;Can models be biased?&quot;</strong></p>
+<p>Yes — they learn from historical data that may carry bias. Test outcomes across groups, especially in lending, hiring and pricing.</p>
+<p><strong>Position as at October 2026:</strong> Machine-learning features are now embedded in most major ERP, CRM, banking and e-commerce platforms. High-impact uses such as credit scoring and hiring face growing regulatory scrutiny under laws such as the EU AI Act and data-protection rules. Document models used in significant decisions.</p>
+<h2>Pitfalls</h2>
+<ul><li>Beginning with &quot;we need AI&quot; rather than a decision.</li><li>Judging success by model accuracy rather than business results.</li><li>Ignoring data quality.</li><li>Deploying without drift monitoring.</li><li>Trusting predictions blindly in unusual conditions.</li></ul>
+<h2>Terms explained</h2>
+<ul><li><strong>Machine learning</strong> — software that learns from data to make predictions.</li><li><strong>Training data</strong> — historical examples used to build a model.</li><li><strong>Model drift</strong> — falling accuracy as conditions change.</li><li><strong>Feedback loop</strong> — comparing predictions with outcomes to improve the model.</li><li><strong>Overfitting</strong> — a model that memorises past data and fails on new cases.</li></ul>
+<h2>Action checklist</h2>
+<p>☐  Decision defined before any modelling begins</p>
+<p>☐  Rupee value of improvement estimated</p>
+<p>☐  Data quality and lineage checked</p>
+<p>☐  Predictions built into the workflow</p>
+<p>☐  Accuracy and drift reviewed monthly</p>
+<p>☐  People retain control of high-stakes cases</p>
+<h2>Discussion points for the team</h2>
+<p>1. Which decision do we make hundreds of times a month on gut feel?</p>
+<p>2. Do we have three years of clean data on its outcomes?</p>
+<p>3. Who would act on a better prediction — and would they trust it?</p>
+<h2>Half-hour action exercise</h2>
+<p>List three decisions the client makes hundreds or thousands of times a year — reorders, credit limits, discounts, follow-ups — and ask of each: <strong>&quot;If the outcome could be predicted 10% better, what would that be worth?&quot;</strong></p>
+<p>The highest figure is the first ML candidate.</p>
+<h2>Summary for busy professionals</h2>
+<ul><li>Machine learning is prediction from past data, valuable only when it improves a decision.</li><li>Netflix didn't deploy its full prize-winning model; Zillow lost heavily on predictions that weren't good enough.</li><li>It works best for frequent, measurable decisions with good data and controllable errors.</li><li>Ask about decision, data, payoff, error cost and action before funding a project.</li><li>Start simple, embed predictions in workflows, monitor drift, document models used in estimates and keep people in charge of high stakes.</li></ul>
+<p><strong>Don't ask what machine learning can do. Ask which decision the business wants to make better.</strong></p>
+<p><em>Article 80 of a 100-part practitioner series by Aashok Kumar Sharma, Founder, Aashok F&amp;C Advisory.</em></p>
+<h2>References</h2>
+<ul><li>Netflix Technology Blog, &quot;Netflix Recommendations: Beyond the 5 stars (Part 1)&quot; (April 2012).</li><li>Zillow Group, shareholder letter and announcement on winding down Zillow Offers (2 November 2021). investors.zillowgroup.com</li><li>Edmond Halley, &quot;An Estimate of the Degrees of the Mortality of Mankind,&quot; <em>Philosophical Transactions of the Royal Society</em> 17 (1693).</li><li>Ajay Agrawal, Joshua Gans and Avi Goldfarb, <em>Prediction Machines: The Simple Economics of Artificial Intelligence</em> (Harvard Business Review Press, 2018; updated 2022).</li></ul>
+<p><strong>About the author</strong></p>
+<p>Aashok Kumar Sharma founded Aashok F&amp;C Advisory, a Guwahati-based practice offering finance, accounting, compliance and advisory support to SMEs, MSMEs, founders, chartered accountants and overseas clients. Over more than 16 years he has worked across fintech, technology, manufacturing and professional services — including financial reporting, reconciliations, audit readiness and internal controls for a US-based fintech.</p>
+<p>Questions or a different practice experience? Share them in the comments — practitioner discussion is what makes these frameworks better.</p>
+<p><em>Disclaimer: This article is intended for general information and education only. It is not legal, tax, investment or accounting advice for any specific situation. Laws, rates and thresholds change; verify current provisions with official sources or a qualified professional before acting. Cases cited are drawn from public regulatory and court records; scenarios described as examples are illustrative composites.</em></p>
+<p>#ArtificialIntelligence #Technology #Innovation #Finance #Accounting</p>
+</div>
+<div class="tags"><span>#ArtificialIntelligence</span><span>#Technology</span><span>#Innovation</span><span>#Finance</span><span>#Accounting</span></div>
+<div class="cta"><h3>Need this applied to your business?</h3><p>Book a consultation with Aashok F&amp;C Advisory for accounting, compliance and FP&amp;A support.</p><a href="https://calendly.com/aashok_fc_advisory" target="_blank" rel="noopener">Book a consultation</a></div>
+<nav class="pn" aria-label="More articles"><a href="/articles/fix-the-process-before-buying-the-bot-a-four-gate-review-for-finance-a"><small>← Article 79</small><b>Fix the Process Before Buying the Bot: A Four-Gate Review for Finance Automation Projects</b></a><a class="nx" href="/articles/evaluating-a-robot-capex-proposal-total-cost-of-ownership-realistic-ut"><small>Article 81 →</small><b>Evaluating a Robot Capex Proposal: Total Cost of Ownership, Realistic Utilisation and Payback for Mid-Sized Manufacturers</b></a></nav>
+<p style="margin-top:32px"><a href="/articles">← All 100 articles</a></p>
+</article></main><footer><div class="in"><span>© 2026 Aashok F&amp;C Advisory, Guwahati</span><span><a href="/articles">All articles</a> · <a href="/privacy">Privacy &amp; terms</a></span></div></footer></body></html>

@@ -357,8 +357,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding
 <section id="insights">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="eyebrow">Insights</p><h2>The 100-part practitioner series</h2><p class="lead">Standards-based, practical articles on finance, accounting and compliance, with a new one published every day.</p></div>
-      <a class="btn btn-ink" href="https://aashok-fc-advisory.github.io" target="_blank" rel="noopener">Read the series</a>
+      <div><p class="eyebrow">Insights</p><h2>The 100-part practitioner series</h2><p class="lead">Standards-based, practical articles on finance, accounting and compliance. All 100 are free to read here.</p></div>
+      <a class="btn btn-ink" href="/articles">Browse all 100 articles</a>
     </div>
     <div class="posts" id="posts" aria-live="polite">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
@@ -410,7 +410,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding
         <a class="brand" href="#top" style="display:flex;margin-bottom:14px"><img src="/assets/logo.png" alt="" width="34" height="34">Aashok F&amp;C Advisory</a>
         <p style="margin:0;max-width:420px">Finance, accounting and compliance advisory for SMEs, founders, CFOs and CA firms in India and worldwide.</p>
       </div>
-      <div><h4>Explore</h4><a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#insights">Insights</a></div>
+      <div><h4>Explore</h4><a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#insights">Insights</a><a href="/articles">All articles</a></div>
       <div><h4>Connect</h4><a href="https://calendly.com/aashok_fc_advisory" target="_blank" rel="noopener">Book a call</a><a href="https://www.linkedin.com/company/aashok-fc-advisory" target="_blank" rel="noopener">LinkedIn</a><a href="https://aashokfcadvisory.substack.com" target="_blank" rel="noopener">Substack</a><a href="mailto:AashokFCAdvisory@gmail.com">Email</a></div>
       <div><h4>Legal</h4><a href="/privacy">Privacy &amp; terms</a></div>
     </div>
@@ -448,11 +448,9 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding
   var box=document.getElementById('posts');
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
   function fallback(){box.innerHTML='<a class="post" href="https://aashok-fc-advisory.github.io" target="_blank" rel="noopener"><span class="tag">Practitioner series</span><h3>Read the latest article in the 100-part series</h3><span class="more">Open the series →</span></a><a class="post" href="https://aashokfcadvisory.substack.com" target="_blank" rel="noopener"><span class="tag">Newsletter</span><h3>Get each new article by email on Substack</h3><span class="more">Subscribe →</span></a><a class="post" href="https://www.linkedin.com/company/aashok-fc-advisory" target="_blank" rel="noopener"><span class="tag">LinkedIn</span><h3>Follow Aashok F&amp;C Advisory for daily insights</h3><span class="more">Follow →</span></a>'}
-  fetch('https://aashok-fc-advisory.github.io/feed.xml').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){
-    var d=new DOMParser().parseFromString(x,'application/xml'),items=[].slice.call(d.getElementsByTagName('entry'),0,3);
-    if(!items.length) throw 0;
-    box.innerHTML=items.map(function(it){var t=(it.getElementsByTagName('title')[0]||{}).textContent||'Article';var l=it.getElementsByTagName('link')[0];var href=l?l.getAttribute('href'):'https://aashok-fc-advisory.github.io';var dt=(it.getElementsByTagName('published')[0]||it.getElementsByTagName('updated')[0]||{}).textContent||'';var ds=dt?new Date(dt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';var th=it.getElementsByTagNameNS('http://search.yahoo.com/mrss/','thumbnail')[0];var img=th?th.getAttribute('url')||'':'';if(!/^https:\/\//.test(img))img='';
-      return '<a class="post" href="'+esc(href)+'" target="_blank" rel="noopener">'+(img?'<span class="thumb"><img src="'+esc(img).replace(/"/g,'&quot;')+'" alt="'+esc(t).replace(/"/g,'&quot;')+'" loading="lazy" width="1600" height="900"></span>':'')+'<span class="tag">'+esc(ds||'Practitioner series')+'</span><h3>'+esc(t)+'</h3><span class="more">Read article →</span></a>'}).join('');
+  fetch('/articles/index.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+    if(!a.length) throw 0;
+    box.innerHTML=a.slice(0,3).map(function(p){return '<a class="post" href="/articles/'+esc(p.slug)+'"><span class="thumb"><img src="/assets/covers/'+esc(p.cover)+'" alt="'+esc(p.title).replace(/"/g,'&quot;')+'" loading="lazy" width="1600" height="900"></span><span class="tag">Article '+p.n+' · '+esc(p.cat)+'</span><h3>'+esc(p.title)+'</h3><span class="more">Read article →</span></a>'}).join('');
   }).catch(fallback);
 
   // Calendly inline widget, loaded when the contact section approaches
